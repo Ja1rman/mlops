@@ -50,3 +50,9 @@ kubectl -n itmo-student-03 port-forward svc/ovsyannikov-iris 18001:80
 ## GitHub Actions
 
 **Iris CI** собирает образ и проверяет API при push и pull request в `main`. Ручной запуск с параметром `deploy` развёртывает сервис в Kubernetes, если задан секрет `KUBE_CONFIG_B64` с kubeconfig в base64. [Workflow](../.github/workflows/iris-ci.yml)
+
+## Скриншоты
+
+Готовность Pod, ответы `/health` и `/live`, предсказания классов `0`, `1`, `2`.
+
+![Проверка Iris API в Kubernetes](evidence/screenshots/iris-api.png)

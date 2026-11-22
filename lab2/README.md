@@ -31,3 +31,9 @@ Staging и production используют один digest. Production защи�
 ```
 
 `reverse_drill` в Actions или `--reverse-drill` в скрипте проверяет ухудшение качества, откат к рабочей Helm-ревизии и восстановление `normal`. В артефактах CI сохраняются отчёты качества, digest, `/meta`, результаты поиска и история отката. В учебном кластере подтверждены одинаковый digest staging и production, успешный поиск и откат production к рабочей ревизии. [Результаты проверки](evidence/deployment.json)
+
+## Скриншоты
+
+Одинаковый digest staging и production, результат поиска `doc-rollback` и история отката Helm.
+
+![Проверка staging, production и истории Helm](evidence/screenshots/promotion-rollback.png)
