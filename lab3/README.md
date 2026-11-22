@@ -51,3 +51,17 @@ curl -fsS http://127.0.0.1:18083/control -H 'Content-Type: application/json' -d 
 ```
 
 [CI](../.github/workflows/line-ci.yml) проверяет поиск, MCP и маршрутизацию; из `main` публикует образы и развёртывает сервисы в кластере. Результаты проверок в кластере, К01–К08 и переключения имитатор → Ollama → имитатор сохранены в [evidence/](evidence/).
+
+## Скриншоты
+
+Готовность Pod и ответ локальной Ollama.
+
+![Pod в Kubernetes и ответ Ollama](evidence/screenshots/pods-ollama.png)
+
+Ответ имитатора облака со ссылкой на M-05, версия 2.0.
+
+![Ответ портала и источник M-05](evidence/screenshots/portal-cloud-mock.png)
+
+Включение режима `429` и возврат имитатора в режим `ok`.
+
+![Смена режимов имитатора через control](evidence/screenshots/mock-control.png)
