@@ -6,8 +6,8 @@ metadata:
 data:
   MCP_URL: http://kb-mcp:8000/mcp
   LOCAL_BASE_URL: http://llm-local:11434/v1
-  CLOUD_BASE_URL: https://api.llm7.io/v1
-  CLOUD_MODEL: default
+  CLOUD_BASE_URL: https://api.openai.com/v1
+  CLOUD_MODEL: gpt-5.4-mini-2026-03-17
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -26,7 +26,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: portal
-          image: docker.io/jairman/line-portal:5
+          image: docker.io/jairman/line-portal:main
           imagePullPolicy: Always
           envFrom:
             - configMapRef:
@@ -40,11 +40,11 @@ spec:
             - name: MCP_TOKEN
               valueFrom:
                 secretKeyRef: {name: line-mcp, key: MCP_TOKEN}
-            - name: LLM7_API_KEY
+            - name: OPENAI_API_KEY
               valueFrom:
                 secretKeyRef:
-                  name: llm7
-                  key: LLM7_API_KEY
+                  name: openai
+                  key: OPENAI_API_KEY
                   optional: true
           ports: [{name: http, containerPort: 8000}]
           startupProbe:

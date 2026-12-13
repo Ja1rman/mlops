@@ -29,8 +29,8 @@ class PortalTests(unittest.IsolatedAsyncioTestCase):
         replies = {"mock": cloud, "local": local}
 
         def dispatch(request):
-            messages = json.loads(request.content)["messages"]
-            calls.append((request.url.host, messages, request.headers.get("authorization")))
+            payload = json.loads(request.content)
+            calls.append((request.url.host, payload["messages"], request.headers.get("authorization"), payload))
             return replies[request.url.host]
 
         async with httpx.AsyncClient(transport=httpx.MockTransport(dispatch)) as http:
@@ -51,6 +51,11 @@ class PortalTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["route"], "cloud")
         self.assertEqual(result["sources"][0]["url"], "/docs/M-05/2.0#s01")
         self.assertEqual([host for host, *_ in calls], ["mock"])
+        payload = calls[0][3]
+        self.assertEqual(payload["max_completion_tokens"], 160)
+        self.assertEqual(payload["reasoning_effort"], "none")
+        self.assertIs(payload["store"], False)
+        self.assertNotIn("max_tokens", payload)
 
     async def test_rate_limit_falls_back_with_same_question_and_context(self):
         result, calls = await self.request(httpx.Response(429), response(), card())
@@ -61,6 +66,10 @@ class PortalTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("Верни только номера", calls[1][1][0]["content"])
         self.assertEqual(calls[0][2], "Bearer demo-only")
         self.assertIsNone(calls[1][2])
+        payload = calls[1][3]
+        self.assertEqual(payload["max_tokens"], 32)
+        self.assertEqual(payload["temperature"], 0)
+        self.assertNotIn("max_completion_tokens", payload)
 
     async def test_local_route_returns_document_text_instead_of_generated_claims(self):
         result, _ = await self.request(httpx.Response(429), response("Лимит 6 000 [1]"), card())
@@ -186,8 +195,10 @@ class ContractTests(unittest.TestCase):
     def test_quota_and_rate_limit_have_distinct_reasons(self):
         quota = provider_failure(httpx.Response(429, json={"error": {"code": "insufficient_quota"}}))
         frequency = provider_failure(httpx.Response(429, headers={"Retry-After": "7"}))
+        region = provider_failure(httpx.Response(403, json={"error": {"code": "unsupported_country_region_territory"}}))
         self.assertEqual((quota.reason, quota.cooldown), ("cloud_quota", 1800))
         self.assertEqual((frequency.reason, frequency.cooldown), ("cloud_rate_limit", 7))
+        self.assertEqual((region.reason, region.cooldown), ("cloud_region_unsupported", 1800))
 
     def test_portal_serves_interface_and_sanitizes_input_errors(self):
         with TestClient(app) as client:

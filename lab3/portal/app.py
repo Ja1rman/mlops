@@ -91,9 +91,9 @@ class Settings:
     def __init__(self):
         self.mcp_url = os.getenv("MCP_URL", "http://localhost:8001/mcp")
         self.mcp_token = os.getenv("MCP_TOKEN", "")
-        self.cloud_url = os.getenv("CLOUD_BASE_URL", "https://api.llm7.io/v1")
-        self.cloud_model = os.getenv("CLOUD_MODEL", "default")
-        self.cloud_key = os.getenv("LLM7_API_KEY", "")
+        self.cloud_url = os.getenv("CLOUD_BASE_URL", "https://api.openai.com/v1")
+        self.cloud_model = os.getenv("CLOUD_MODEL", "gpt-5.4-mini-2026-03-17")
+        self.cloud_key = os.getenv("OPENAI_API_KEY", "")
         self.local_url = os.getenv("LOCAL_BASE_URL", "http://localhost:11434/v1")
         self.local_model = os.getenv("LOCAL_MODEL", "qwen2.5:1.5b-instruct-q4_K_M")
         self.mcp_timeout = float(os.getenv("MCP_TIMEOUT", "2"))

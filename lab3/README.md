@@ -23,19 +23,29 @@ kubectl -n itmo-student-03 exec deploy/llm-local -- ollama show qwen2.5:1.5b-ins
 kubectl -n itmo-student-03 exec deploy/llm-local -- ollama run qwen2.5:1.5b-instruct-q4_K_M 'Ответь одним словом. Какого цвета снег?'
 ```
 
-Ответ имеет маршрут `cloud`, `local` или `search_only`. Облако используется для разрешённых фрагментов. Приватный режим, метка `local_only` и ошибки облака переводят запрос на CPU. При нехватке источников или недоступности моделей портал показывает найденные выдержки.
+Облачный маршрут использует OpenAI GPT‑5.4 mini вместо llm7.io. Приватный режим, метка `local_only` и ошибки облака переводят запрос на Ollama. При нехватке источников или недоступности моделей портал показывает найденные документы (`search_only`).
 
-Для llm7.io ключ записывается в Secret `llm7`. Реальный облачный маршрут пока не проверен.
+Ключ OpenAI хранится в Kubernetes Secret `openai`.
 
 ```bash
-read -rs llm7_token
-printf '%s' "$llm7_token" | kubectl -n itmo-student-03 create secret generic llm7 \
-  --from-file=LLM7_API_KEY=/dev/stdin --dry-run=client -o yaml | kubectl apply --server-side -f -
-unset llm7_token
+read -rs openai_key
+printf '%s' "$openai_key" | kubectl -n itmo-student-03 create secret generic openai \
+  --from-file=OPENAI_API_KEY=/dev/stdin --dry-run=client -o yaml | kubectl apply --server-side -f -
+unset openai_key
 kubectl -n itmo-student-03 rollout restart deploy/portal
 ```
 
-Для проверки переключения используется имитатор. Каждый проброс порта запускается в отдельном терминале.
+## Сравнение маршрутов
+
+Скрипт отправляет К01–К08 в обычном и приватном режимах с одинаковыми фильтрами. В отчёте сохраняются фактический маршрут, задержка, ответ и источники. OpenAI формирует краткий ответ, Ollama выбирает выдержки из документов.
+
+```bash
+python3 lab3/compare.py
+```
+
+При проверке из учебного кластера соединение с OpenAI завершалось таймаутом TLS. С учебной ВМ API вернул `403 unsupported_country_region_territory`. Замеры облачных ответов требуют доступа к OpenAI API.
+
+Для проверки переключения в кластере отдельно запускается имитатор. Пробросы портов запускаются в разных терминалах.
 
 ```bash
 kubectl apply -f lab3/deploy/demo.yaml
@@ -43,25 +53,19 @@ kubectl -n itmo-student-03 port-forward svc/portal-demo 18082:8000
 kubectl -n itmo-student-03 port-forward svc/cloud-mock 18083:8000
 ```
 
-Портал демонстрации открывается на [localhost:18082](http://127.0.0.1:18082). Ответ `429` и последующее восстановление включаются через `/control`.
+Портал демонстрации открывается на [localhost:18082](http://127.0.0.1:18082). Один и тот же вопрос задаётся до `429`, после включения сбоя и после возврата в `ok` и окончания паузы.
 
 ```bash
 curl -fsS http://127.0.0.1:18083/control -H 'Content-Type: application/json' -d '{"mode":"rate_limit","retry_after":2}'
 curl -fsS http://127.0.0.1:18083/control -H 'Content-Type: application/json' -d '{"mode":"ok"}'
 ```
 
-[CI](../.github/workflows/line-ci.yml) проверяет поиск, MCP и маршрутизацию; из `main` публикует образы и развёртывает сервисы в кластере. Результаты проверок в кластере, К01–К08 и переключения имитатор → Ollama → имитатор сохранены в [evidence/](evidence/).
+Завершение проверки — `kubectl delete -f lab3/deploy/demo.yaml`.
+
+[CI](../.github/workflows/line-ci.yml) проверяет поиск, MCP и маршрутизацию. Из `main` развёртываются портал, MCP и Ollama. Результаты сохранены в [evidence/](evidence/).
 
 ## Скриншоты
 
 Готовность Pod и ответ локальной Ollama.
 
 ![Pod в Kubernetes и ответ Ollama](evidence/screenshots/pods-ollama.png)
-
-Ответ имитатора облака со ссылкой на M-05, версия 2.0.
-
-![Ответ портала и источник M-05](evidence/screenshots/portal-cloud-mock.png)
-
-Включение режима `429` и возврат имитатора в режим `ok`.
-
-![Смена режимов имитатора через control](evidence/screenshots/mock-control.png)

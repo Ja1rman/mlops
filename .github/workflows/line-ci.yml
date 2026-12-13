@@ -60,7 +60,7 @@ jobs:
           docker run -d --name ci-mock --network line-ci line-mock:ci
           docker run -d --name ci-portal --network line-ci -p 127.0.0.1:18000:8000 \
             -e MCP_TOKEN -e MCP_URL=http://kb-mcp:8000/mcp \
-            -e CLOUD_BASE_URL=http://ci-mock:8000/v1 -e LLM7_API_KEY=demo-only line-portal:ci
+            -e CLOUD_BASE_URL=http://ci-mock:8000/v1 -e OPENAI_API_KEY=demo-only line-portal:ci
 
           curl -fsS --max-time 5 --retry 25 --retry-all-errors --retry-delay 1 http://127.0.0.1:18001/readyz
           (cd lab3 && .venv/bin/python -m kb.smoke http://127.0.0.1:18001/mcp)
@@ -80,11 +80,13 @@ jobs:
           trap 'rm -rf "$DOCKER_CONFIG"' EXIT
           printf '%s' "$DOCKERHUB_TOKEN" | docker login --username jairman --password-stdin
           unset DOCKERHUB_TOKEN
-          for pair in kb:kb-mcp portal:portal mock:cloud-mock; do
+          for pair in kb:kb-mcp portal:portal; do
             image="docker.io/jairman/line-${pair#*:}:$GITHUB_SHA"
             docker tag "line-${pair%%:*}:ci" "$image"
             docker push "$image"
           done
+          docker tag line-portal:ci docker.io/jairman/line-portal:main
+          docker push docker.io/jairman/line-portal:main
       - name: Clean Python environment
         if: always()
         run: rm -rf lab3/.venv
@@ -113,11 +115,11 @@ jobs:
             openssl rand -hex 32 | tr -d '\n' | kubectl -n itmo-student-03 create secret generic line-mcp --from-file=MCP_TOKEN=/dev/stdin
           fi
           cd lab3/deploy
-          printf '  - demo.yaml\nimages:\n' >> kustomization.yaml
-          for image in kb-mcp portal cloud-mock; do
+          printf 'images:\n' >> kustomization.yaml
+          for image in kb-mcp portal; do
             printf '  - name: docker.io/jairman/line-%s\n    newTag: %s\n' "$image" "$GITHUB_SHA" >> kustomization.yaml
           done
           kubectl apply -k .
-          for service in llm-local kb-mcp portal cloud-mock portal-demo; do
+          for service in llm-local kb-mcp portal; do
             kubectl -n itmo-student-03 rollout status "deployment/$service" --timeout=5m
           done
