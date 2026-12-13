@@ -43,7 +43,9 @@ kubectl -n itmo-student-03 rollout restart deploy/portal
 python3 lab3/compare.py
 ```
 
-При проверке из учебного кластера соединение с OpenAI завершалось таймаутом TLS. С учебной ВМ API вернул `403 unsupported_country_region_territory`. Замеры облачных ответов требуют доступа к OpenAI API.
+В учебном кластере запрос К01 к OpenAI получил `403 unsupported_country_region_territory`. Портал переключил его на Ollama и вернул ссылку на M‑05 версии 2.0. Сравнение качества ответов возможно после восстановления доступа к OpenAI API.
+
+Ollama вернула нужные источники для всех восьми вопросов. Задержка составила 3,4–24,7 с. В ответах К01 и К07 есть дополнительные выдержки. [Ответы и замеры](evidence/questions.json)
 
 Для проверки переключения в кластере отдельно запускается имитатор. Пробросы портов запускаются в разных терминалах.
 
@@ -60,7 +62,7 @@ curl -fsS http://127.0.0.1:18083/control -H 'Content-Type: application/json' -d 
 curl -fsS http://127.0.0.1:18083/control -H 'Content-Type: application/json' -d '{"mode":"ok"}'
 ```
 
-Завершение проверки — `kubectl delete -f lab3/deploy/demo.yaml`.
+Проверены переключение на Ollama при `429` и возврат к имитатору после восстановления. Завершение проверки — `kubectl delete -f lab3/deploy/demo.yaml`. [Трасса переключения](evidence/routing.json)
 
 [CI](../.github/workflows/line-ci.yml) проверяет поиск, MCP и маршрутизацию. Из `main` развёртываются портал, MCP и Ollama. Результаты сохранены в [evidence/](evidence/).
 

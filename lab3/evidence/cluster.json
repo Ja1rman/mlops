@@ -1,18 +1,12 @@
 {
-  "checked_at": "2026-11-21T08:33:21.729230+00:00",
+  "checked_at": "2026-12-13T12:36:43+00:00",
   "namespace": "itmo-student-03",
   "deployments": [
-    {
-      "name": "cloud-mock",
-      "replicas": 1,
-      "ready": 1,
-      "image": "docker.io/jairman/line-cloud-mock:2"
-    },
     {
       "name": "kb-mcp",
       "replicas": 1,
       "ready": 1,
-      "image": "docker.io/jairman/line-kb-mcp:2"
+      "image": "docker.io/jairman/line-kb-mcp:3c322ad20ad713e80b8bb26bcfa8913b074c4723"
     },
     {
       "name": "llm-local",
@@ -24,13 +18,7 @@
       "name": "portal",
       "replicas": 1,
       "ready": 1,
-      "image": "docker.io/jairman/line-portal:5"
-    },
-    {
-      "name": "portal-demo",
-      "replicas": 1,
-      "ready": 1,
-      "image": "docker.io/jairman/line-portal:5"
+      "image": "docker.io/jairman/line-portal:3c322ad20ad713e80b8bb26bcfa8913b074c4723"
     }
   ],
   "pvc": {
@@ -38,5 +26,9 @@
     "storageClass": "cloudru-ssd",
     "phase": "Bound",
     "capacity": "2Gi"
+  },
+  "ollama_sample_during_local_generation": {
+    "cpu_millicores": 1000,
+    "memory_mib": 1136
   }
 }
