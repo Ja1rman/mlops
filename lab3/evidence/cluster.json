@@ -1,24 +1,31 @@
 {
-  "checked_at": "2026-12-13T12:36:43+00:00",
+  "checked_at": "2026-12-19T21:47:40+00:00",
   "namespace": "itmo-student-03",
   "deployments": [
     {
-      "name": "kb-mcp",
+      "name": "portal",
       "replicas": 1,
       "ready": 1,
-      "image": "docker.io/jairman/line-kb-mcp:3c322ad20ad713e80b8bb26bcfa8913b074c4723"
+      "containers": {
+        "portal": "docker.io/jairman/line-portal:c4041c1a7a29bd08d134b1a0d1b3e16599b4f238",
+        "openai-ssh": "docker.io/jairman/line-portal:c4041c1a7a29bd08d134b1a0d1b3e16599b4f238"
+      }
     },
     {
       "name": "llm-local",
       "replicas": 1,
       "ready": 1,
-      "image": "docker.io/alpine/ollama:0.40.16"
+      "containers": {
+        "ollama": "docker.io/alpine/ollama:0.40.16"
+      }
     },
     {
-      "name": "portal",
+      "name": "kb-mcp",
       "replicas": 1,
       "ready": 1,
-      "image": "docker.io/jairman/line-portal:3c322ad20ad713e80b8bb26bcfa8913b074c4723"
+      "containers": {
+        "kb-mcp": "docker.io/jairman/line-kb-mcp:c4041c1a7a29bd08d134b1a0d1b3e16599b4f238"
+      }
     }
   ],
   "pvc": {
@@ -27,8 +34,14 @@
     "phase": "Bound",
     "capacity": "2Gi"
   },
-  "ollama_sample_during_local_generation": {
-    "cpu_millicores": 1000,
-    "memory_mib": 1136
+  "ollama_samples": {
+    "before_cpu_series": {
+      "cpu": "2m",
+      "memory": "1106Mi"
+    },
+    "during_cpu_series": {
+      "cpu": "999m",
+      "memory": "1139Mi"
+    }
   }
 }
