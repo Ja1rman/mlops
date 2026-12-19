@@ -1,7 +1,7 @@
 import asyncio
 import json
 import unittest
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, patch
 
 import httpx
 from fastapi.testclient import TestClient
@@ -24,6 +24,34 @@ def response(content="До 5 000 активных подписчиков [1]"):
 
 
 class PortalTests(unittest.IsolatedAsyncioTestCase):
+    async def test_optional_proxy_routes_only_openai(self):
+        client_type = httpx.AsyncClient
+        for proxy_url in ("", "socks5://127.0.0.1:1080"):
+            with self.subTest(proxy=bool(proxy_url)):
+                direct = httpx.MockTransport(lambda _request: httpx.Response(200, text="direct"))
+                proxied = httpx.MockTransport(lambda _request: httpx.Response(200, text="proxied"))
+
+                def client(**kwargs):
+                    self.assertIs(kwargs["trust_env"], False)
+                    return client_type(transport=direct, **kwargs)
+
+                environment = {"CLOUD_PROXY_URL": proxy_url, "MCP_TOKEN": "", "OPENAI_API_KEY": ""}
+                with patch.dict("os.environ", environment), \
+                        patch("app.httpx.AsyncHTTPTransport", return_value=proxied) as transport, \
+                        patch("app.httpx.AsyncClient", side_effect=client):
+                    async with app.router.lifespan_context(app):
+                        portal = app.state.portal
+                        cloud = await portal.model_http.get("https://api.openai.com/v1/models")
+                        self.assertEqual(cloud.text, "proxied" if proxy_url else "direct")
+                        for url in ("http://llm-local:11434/v1/models", "http://cloud-mock:8000/v1/models"):
+                            self.assertEqual((await portal.model_http.get(url)).text, "direct")
+                        mcp = await portal.mcp_http.get("http://kb-mcp:8000/mcp")
+                        self.assertEqual(mcp.text, "direct")
+                if proxy_url:
+                    transport.assert_called_once_with(proxy=proxy_url, verify=True, trust_env=False)
+                else:
+                    transport.assert_not_called()
+
     async def request(self, cloud, local, hit=None, private=False, key="demo-only"):
         calls = []
         replies = {"mock": cloud, "local": local}

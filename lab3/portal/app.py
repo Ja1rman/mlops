@@ -94,6 +94,7 @@ class Settings:
         self.cloud_url = os.getenv("CLOUD_BASE_URL", "https://api.openai.com/v1")
         self.cloud_model = os.getenv("CLOUD_MODEL", "gpt-5.4-mini-2026-03-17")
         self.cloud_key = os.getenv("OPENAI_API_KEY", "")
+        self.cloud_proxy = os.getenv("CLOUD_PROXY_URL") or None
         self.local_url = os.getenv("LOCAL_BASE_URL", "http://localhost:11434/v1")
         self.local_model = os.getenv("LOCAL_MODEL", "qwen2.5:1.5b-instruct-q4_K_M")
         self.mcp_timeout = float(os.getenv("MCP_TIMEOUT", "2"))
@@ -215,8 +216,13 @@ class Portal:
 async def lifespan(app: FastAPI):
     config = Settings()
     headers = {"Authorization": f"Bearer {config.mcp_token}"} if config.mcp_token else {}
+    mounts = {}
+    if config.cloud_proxy:
+        mounts["https://api.openai.com"] = httpx.AsyncHTTPTransport(
+            proxy=config.cloud_proxy, verify=True, trust_env=False,
+        )
     async with httpx.AsyncClient(headers=headers, follow_redirects=False, trust_env=False) as mcp_http:
-        async with httpx.AsyncClient(follow_redirects=False, trust_env=False) as model_http:
+        async with httpx.AsyncClient(follow_redirects=False, trust_env=False, mounts=mounts) as model_http:
             app.state.portal = Portal(config, mcp_http, model_http)
             yield
 
