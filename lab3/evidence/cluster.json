@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-19T21:47:40+00:00",
+  "checked_at": "2026-12-20T21:59:24+00:00",
   "namespace": "itmo-student-03",
   "deployments": [
     {
@@ -7,8 +7,7 @@
       "replicas": 1,
       "ready": 1,
       "containers": {
-        "portal": "docker.io/jairman/line-portal:c4041c1a7a29bd08d134b1a0d1b3e16599b4f238",
-        "openai-ssh": "docker.io/jairman/line-portal:c4041c1a7a29bd08d134b1a0d1b3e16599b4f238"
+        "portal": "docker.io/jairman/line-portal:353f0bb84daaf2c38ea4d11f723cfc9f4d5ec5e5"
       }
     },
     {
@@ -24,7 +23,7 @@
       "replicas": 1,
       "ready": 1,
       "containers": {
-        "kb-mcp": "docker.io/jairman/line-kb-mcp:c4041c1a7a29bd08d134b1a0d1b3e16599b4f238"
+        "kb-mcp": "docker.io/jairman/line-kb-mcp:353f0bb84daaf2c38ea4d11f723cfc9f4d5ec5e5"
       }
     }
   ],
@@ -35,13 +34,27 @@
     "capacity": "2Gi"
   },
   "ollama_samples": {
-    "before_cpu_series": {
-      "cpu": "2m",
-      "memory": "1106Mi"
+    "first_run": {
+      "started_at_utc": "2026-12-20T21:51:01+00:00",
+      "before_cpu_series": {
+        "cpu": "2m",
+        "memory": "21Mi"
+      },
+      "during_cpu_series": {
+        "cpu": "814m",
+        "memory": "1135Mi"
+      }
     },
-    "during_cpu_series": {
-      "cpu": "999m",
-      "memory": "1139Mi"
+    "warm_run": {
+      "started_at_utc": "2026-12-20T21:58:31+00:00",
+      "before_cpu_series": {
+        "cpu": "3m",
+        "memory": "1184Mi"
+      },
+      "during_cpu_series": {
+        "cpu": "4m",
+        "memory": "1184Mi"
+      }
     }
   }
 }

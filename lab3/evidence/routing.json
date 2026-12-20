@@ -1,7 +1,8 @@
 {
-  "provider": "test imitating OpenAI",
+  "provider": "cloud-mock",
+  "checked_at_utc": "2026-12-20T21:54:32+00:00",
   "mock_cloud": {
-    "request_id": "0f90a940-7c50-4c93-8a74-f592f880d756",
+    "request_id": "d3d60cf1-fc53-4800-b61d-e926bc3d92e4",
     "index_version": "306f911dc3e7",
     "route": "cloud",
     "reason": "cloud_ok",
@@ -18,10 +19,10 @@
         "url": "/docs/M-05/2.0#s01"
       }
     ],
-    "elapsed_ms": 1001
+    "elapsed_ms": 1123
   },
   "after_429": {
-    "request_id": "88dea44d-0b1c-4655-a60b-0b845806367e",
+    "request_id": "b6db32e7-38d7-4ebb-90ea-61bd88c7df53",
     "index_version": "306f911dc3e7",
     "route": "local",
     "reason": "cloud_rate_limit",
@@ -48,10 +49,10 @@
         "url": "/docs/P-06/1.0#s01"
       }
     ],
-    "elapsed_ms": 3499
+    "elapsed_ms": 3641
   },
   "mock_recovery": {
-    "request_id": "985876e8-9e88-4fcd-bf20-4fa9a8a7b3d5",
+    "request_id": "c2fe1ef7-a6ea-4800-8c76-d74b94c781d9",
     "index_version": "306f911dc3e7",
     "route": "cloud",
     "reason": "cloud_ok",
@@ -68,6 +69,6 @@
         "url": "/docs/M-05/2.0#s01"
       }
     ],
-    "elapsed_ms": 581
+    "elapsed_ms": 653
   }
 }

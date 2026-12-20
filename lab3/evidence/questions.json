@@ -1,7 +1,7 @@
 {
-  "checked_at_utc": "2026-12-19T21:44:41+00:00",
+  "checked_at_utc": "2026-12-20T21:58:31+00:00",
   "models": {
-    "CLOUD_MODEL": "gpt-5.4-mini-2026-03-17",
+    "CLOUD_MODEL": "GigaChat/GigaChat-4-708B-A41",
     "LOCAL_MODEL": "qwen2.5:1.5b-instruct-q4_K_M"
   },
   "cases": [
@@ -12,31 +12,30 @@
       "context_sha256": "4c0d8460db1f9d6492fab71ce424a0d10a9d2ae1cb89d2c13e09d527d7bc028f",
       "expected_in_top5": true,
       "default": {
-        "request_id": "6bcbd3eb-2961-4f91-ab08-343a8afaaaac",
-        "elapsed_ms": 16645,
-        "route": "local",
-        "reason": "cloud_cooldown",
+        "request_id": "3b1c5e05-bdea-4170-9861-d66756fd640f",
+        "elapsed_ms": 3423,
+        "route": "cloud",
+        "reason": "cloud_ok",
         "expected_in_sources": true,
         "sources": [
-          "/docs/M-05/2.0#s01",
-          "/docs/P-06/1.0#s01"
+          "/docs/M-05/2.0#s01"
         ],
-        "answer": "Выдержки из источников:\nСейчас в закрытый канал помещается до 5 000 активных подписчиков. Непринятые приглашения не занимают место в лимите. Подписчик учитывается после принятия приглашения. [1]\nУчастники получают индивидуальное приглашение. Письмо содержит ссылку на вход и контакт поддержки. [2]",
+        "answer": "До 5 000 активных подписчиков [1]. Непринятые приглашения не занимают место в лимите и не влияют на него; подписчик учитывается только после принятия приглашения [1].",
         "calls": {
           "mcp_calls": 1,
-          "cloud_calls": 0,
-          "local_calls": 1
+          "cloud_calls": 1,
+          "local_calls": 0
         },
         "server_ms": {
-          "mcp_ms": 277,
-          "cloud_ms": 0,
-          "local_ms": 16258,
-          "total_ms": 16536
+          "mcp_ms": 224,
+          "cloud_ms": 3049,
+          "local_ms": 0,
+          "total_ms": 3273
         }
       },
       "private": {
-        "request_id": "f48ccbbe-8552-4d7c-8515-08e8a0703d17",
-        "elapsed_ms": 3255,
+        "request_id": "0d3bfd27-dc2e-4480-9f8f-c2f1dbef644f",
+        "elapsed_ms": 2983,
         "route": "local",
         "reason": "private_mode",
         "expected_in_sources": true,
@@ -51,10 +50,10 @@
           "local_calls": 1
         },
         "server_ms": {
-          "mcp_ms": 126,
+          "mcp_ms": 203,
           "cloud_ms": 0,
-          "local_ms": 3059,
-          "total_ms": 3186
+          "local_ms": 2692,
+          "total_ms": 2896
         }
       }
     },
@@ -65,30 +64,30 @@
       "context_sha256": "e4a108db65f1003727ed6d8ee1b93b5a2599ef27d439124ee6cfdfee8a53ca5b",
       "expected_in_top5": true,
       "default": {
-        "request_id": "317890cc-ec84-4b92-9e92-de0db0e75623",
-        "elapsed_ms": 11999,
-        "route": "local",
-        "reason": "cloud_cooldown",
+        "request_id": "d3c38967-5fe6-4753-87ea-e60dc3fec57c",
+        "elapsed_ms": 2497,
+        "route": "cloud",
+        "reason": "cloud_ok",
         "expected_in_sources": true,
         "sources": [
           "/docs/M-05/1.1#s01"
         ],
-        "answer": "Выдержки из источников:\n(Архив) На сентябрьской репетиции в закрытом канале допускалось не больше 1 000 активных подписчиков. Архивная редакция отражает ограничение репетиции. [1]",
+        "answer": "(Архив) В сентябрьской репетиции действовал предел не больше 1 000 активных подписчиков в закрытом канале [1].",
         "calls": {
           "mcp_calls": 1,
-          "cloud_calls": 0,
-          "local_calls": 1
+          "cloud_calls": 1,
+          "local_calls": 0
         },
         "server_ms": {
-          "mcp_ms": 168,
-          "cloud_ms": 0,
-          "local_ms": 11752,
-          "total_ms": 11923
+          "mcp_ms": 223,
+          "cloud_ms": 2147,
+          "local_ms": 0,
+          "total_ms": 2371
         }
       },
       "private": {
-        "request_id": "e6116126-bd9f-487c-9b57-098dbc5897cd",
-        "elapsed_ms": 2287,
+        "request_id": "b80a9f75-1b96-4cc3-88af-bdd4fb455244",
+        "elapsed_ms": 1996,
         "route": "local",
         "reason": "private_mode",
         "expected_in_sources": true,
@@ -102,10 +101,10 @@
           "local_calls": 1
         },
         "server_ms": {
-          "mcp_ms": 175,
+          "mcp_ms": 213,
           "cloud_ms": 0,
-          "local_ms": 2043,
-          "total_ms": 2218
+          "local_ms": 1694,
+          "total_ms": 1908
         }
       }
     },
@@ -116,31 +115,31 @@
       "context_sha256": "9a1c6ee6f46037feface70a3747c9ec26bf7d196f8576bd31fde67ef75035ed0",
       "expected_in_top5": true,
       "default": {
-        "request_id": "ebc800d5-a92d-436d-a942-e163869a762b",
-        "elapsed_ms": 24717,
-        "route": "local",
-        "reason": "cloud_cooldown",
+        "request_id": "397731df-d056-4afd-bd2a-26c5fbf44422",
+        "elapsed_ms": 6150,
+        "route": "cloud",
+        "reason": "cloud_ok",
         "expected_in_sources": true,
         "sources": [
           "/docs/P-05/0.8#s01",
           "/docs/P-01/1.4#s01"
         ],
-        "answer": "Выдержки из источников:\n(Черновик) 20 000 активных подписчиков — гипотеза лимита будущего эксперимента с публичными каналами. Эксперимент ещё не утверждён. Публичные каналы не запущены в релизе 0.9. [1]\nПилот 0.9 закрытый. Публичные каналы не запущены и не входят в рамки текущего пилота. Участники используют чаты, группы и закрытые каналы. Групповые видеозвонки в объём пилота не входят, дата их запуска не установлена. [2]",
+        "answer": "(Черновик) Публичные каналы не запущены: они отсутствуют в релизе 0.9 [1] и не входят в рамки текущего закрытого пилота 0.9, где используются только чаты, группы и закрытые каналы [2]. Число 20 000 — это гипотеза лимита активных подписчиков для будущего эксперимента с публичными каналами; сам эксперимент ещё не утверждён [1]. Дата запуска публичных каналов не определена [1][2].",
         "calls": {
           "mcp_calls": 1,
-          "cloud_calls": 0,
-          "local_calls": 1
+          "cloud_calls": 1,
+          "local_calls": 0
         },
         "server_ms": {
-          "mcp_ms": 99,
-          "cloud_ms": 0,
-          "local_ms": 24552,
-          "total_ms": 24651
+          "mcp_ms": 222,
+          "cloud_ms": 5614,
+          "local_ms": 0,
+          "total_ms": 5837
         }
       },
       "private": {
-        "request_id": "7021315b-4e03-40f9-a5ba-eaaf1d320210",
-        "elapsed_ms": 3507,
+        "request_id": "7b7d8f23-fb1a-45b1-94ee-09ca56b1a0a6",
+        "elapsed_ms": 2850,
         "route": "local",
         "reason": "private_mode",
         "expected_in_sources": true,
@@ -155,10 +154,10 @@
           "local_calls": 1
         },
         "server_ms": {
-          "mcp_ms": 142,
+          "mcp_ms": 110,
           "cloud_ms": 0,
-          "local_ms": 3282,
-          "total_ms": 3425
+          "local_ms": 2655,
+          "total_ms": 2765
         }
       }
     },
@@ -169,31 +168,31 @@
       "context_sha256": "a92c23d4126415dd0aa6f9be8664b6ab638ca186ef63b6544a6f7d5cf88ba3df",
       "expected_in_top5": true,
       "default": {
-        "request_id": "261147c3-a97a-42ff-a272-50c268dadb6f",
-        "elapsed_ms": 21488,
-        "route": "local",
-        "reason": "cloud_cooldown",
+        "request_id": "8b1a18e1-12ef-48eb-9e2d-1a5ff0e8b612",
+        "elapsed_ms": 5680,
+        "route": "cloud",
+        "reason": "cloud_ok",
         "expected_in_sources": true,
         "sources": [
           "/docs/P-02/1.2#s01",
           "/docs/B-06/1.0#s01"
         ],
-        "answer": "Выдержки из источников:\nДля расширения пилота комитет проверяет три условия: активация не ниже 70%, удержание активированных участников не ниже 50% и нет открытого инцидента SEV-1. Чтобы принять расширение, одновременно должны выполниться все три условия. [1]\nКомитет отложил расширение и оставил прежний размер пилота. Активировались 86 из 120 участников (около 71,7%), удержались 39 из 86 активированных (около 45,3%). Открытого SEV-1 не было. Активация прошла критерий, удержание осталось ниже порога. [2]",
+        "answer": "Комитет отложил расширение, потому что не выполнилось одно из трёх обязательных условий приёмки: удержание активированных участников оказалось ниже порога 50% — 39 из 86 (≈45,3%) [1][2]. Активация прошла порог: 86 из 120 (≈71,7%) при требовании не ниже 70% [1][2]. Открытый инцидент SEV-1 отсутствовал, то есть это условие было выполнено [1][2]. Поскольку все три условия должны выполняться одновременно, а удержание не достигло 50%, расширение не принято и оставлен прежний размер пилота [1][2].",
         "calls": {
           "mcp_calls": 1,
-          "cloud_calls": 0,
-          "local_calls": 1
+          "cloud_calls": 1,
+          "local_calls": 0
         },
         "server_ms": {
-          "mcp_ms": 117,
-          "cloud_ms": 0,
-          "local_ms": 21279,
-          "total_ms": 21397
+          "mcp_ms": 349,
+          "cloud_ms": 5176,
+          "local_ms": 0,
+          "total_ms": 5526
         }
       },
       "private": {
-        "request_id": "271169c4-bd38-4196-aa20-81fe21eec997",
-        "elapsed_ms": 3270,
+        "request_id": "c59b0b0b-5e88-42a1-93d3-c7e5933e7344",
+        "elapsed_ms": 3120,
         "route": "local",
         "reason": "private_mode",
         "expected_in_sources": true,
@@ -208,10 +207,10 @@
           "local_calls": 1
         },
         "server_ms": {
-          "mcp_ms": 203,
+          "mcp_ms": 337,
           "cloud_ms": 0,
-          "local_ms": 2977,
-          "total_ms": 3180
+          "local_ms": 2697,
+          "total_ms": 3035
         }
       }
     },
@@ -222,30 +221,30 @@
       "context_sha256": "ad154d83d24e0f4a129bef8c5d74700046fb0954147d0824d9a79d63b24014f6",
       "expected_in_top5": true,
       "default": {
-        "request_id": "e604e826-4fb4-463c-abe4-c177f062552b",
-        "elapsed_ms": 16586,
-        "route": "local",
-        "reason": "cloud_cooldown",
+        "request_id": "d3b6acd6-a656-4257-bcb6-16cb40fe81a3",
+        "elapsed_ms": 4453,
+        "route": "cloud",
+        "reason": "cloud_ok",
         "expected_in_sources": true,
         "sources": [
           "/docs/P-03/1.3#s01"
         ],
-        "answer": "Выдержки из источников:\nРасход из резерва на 18 000 ₽ подписывают финансовый менеджер и руководитель продукта. Порог 20 000 ₽ относится к расходам по обычной статье. Решение о резерве согласуют оба ответственных. [1]",
+        "answer": "Расход из резерва на 18 000 ₽ подписывают финансовый менеджер и руководитель продукта [1]. Порог 20 000 ₽ относится к расходам по обычной статье, а не к резерву; решение о резерве согласуют оба ответственных [1].",
         "calls": {
           "mcp_calls": 1,
-          "cloud_calls": 0,
-          "local_calls": 1
+          "cloud_calls": 1,
+          "local_calls": 0
         },
         "server_ms": {
-          "mcp_ms": 270,
-          "cloud_ms": 0,
-          "local_ms": 16245,
-          "total_ms": 16516
+          "mcp_ms": 199,
+          "cloud_ms": 4169,
+          "local_ms": 0,
+          "total_ms": 4369
         }
       },
       "private": {
-        "request_id": "cbcac50f-8a25-42d8-bd71-a50f82582afd",
-        "elapsed_ms": 2498,
+        "request_id": "647afe7f-d8d8-41c6-8e31-7bd5660f4242",
+        "elapsed_ms": 2067,
         "route": "local",
         "reason": "private_mode",
         "expected_in_sources": true,
@@ -259,10 +258,10 @@
           "local_calls": 1
         },
         "server_ms": {
-          "mcp_ms": 189,
+          "mcp_ms": 263,
           "cloud_ms": 0,
-          "local_ms": 2239,
-          "total_ms": 2428
+          "local_ms": 1687,
+          "total_ms": 1951
         }
       }
     },
@@ -273,30 +272,30 @@
       "context_sha256": "f7c0dc28892b83428a24317fb389ff9879e9adeb1828b7d932c85da3c52d5ea0",
       "expected_in_top5": true,
       "default": {
-        "request_id": "e123c989-41dc-45c7-9011-90cce401b9d3",
-        "elapsed_ms": 20815,
-        "route": "local",
-        "reason": "cloud_cooldown",
+        "request_id": "cf08057f-1913-4ba5-b4bb-cf27cc6dee52",
+        "elapsed_ms": 2042,
+        "route": "cloud",
+        "reason": "cloud_ok",
         "expected_in_sources": true,
         "sources": [
           "/docs/B-05/1.2#s01"
         ],
-        "answer": "Выдержки из источников:\nПри удвоении скачиваний, если ставка, хранение и поддержка неизменны, стоимость исходящего трафика вырастет с 2 160 до 4 320 ₽. Прирост составит 2 160 ₽. [1]",
+        "answer": "Прирост стоимости исходящего трафика составит 2 160 ₽ (с 2 160 до 4 320 ₽) [1].",
         "calls": {
           "mcp_calls": 1,
-          "cloud_calls": 0,
-          "local_calls": 1
+          "cloud_calls": 1,
+          "local_calls": 0
         },
         "server_ms": {
-          "mcp_ms": 195,
-          "cloud_ms": 0,
-          "local_ms": 20550,
-          "total_ms": 20745
+          "mcp_ms": 200,
+          "cloud_ms": 1759,
+          "local_ms": 0,
+          "total_ms": 1960
         }
       },
       "private": {
-        "request_id": "d4697224-54f2-4f3e-be0f-1950ce6046ab",
-        "elapsed_ms": 2399,
+        "request_id": "117a5c2a-fe5a-47aa-94a2-dea28326777a",
+        "elapsed_ms": 1935,
         "route": "local",
         "reason": "private_mode",
         "expected_in_sources": true,
@@ -310,10 +309,10 @@
           "local_calls": 1
         },
         "server_ms": {
-          "mcp_ms": 266,
+          "mcp_ms": 156,
           "cloud_ms": 0,
-          "local_ms": 2059,
-          "total_ms": 2325
+          "local_ms": 1693,
+          "total_ms": 1849
         }
       }
     },
@@ -324,32 +323,30 @@
       "context_sha256": "6f04a4c2926f20bc24c8d23b70e42299014957e9583ec3285bad80191daace17",
       "expected_in_top5": true,
       "default": {
-        "request_id": "5f54041c-56ba-4fd3-b021-6cec75347661",
-        "elapsed_ms": 24191,
-        "route": "local",
-        "reason": "cloud_cooldown",
+        "request_id": "2ca429bc-549d-4f93-9c8b-20accc8294df",
+        "elapsed_ms": 3863,
+        "route": "cloud",
+        "reason": "cloud_ok",
         "expected_in_sources": true,
         "sources": [
-          "/docs/P-04/1.1#s01",
-          "/docs/P-02/1.2#s01",
-          "/docs/B-06/1.0#s01"
+          "/docs/P-04/1.1#s01"
         ],
-        "answer": "Выдержки из источников:\nFirefox входит в приёмку пилота по матрице двух стабильных основных версий. iOS остаётся отдельной тестовой сборкой и в матрицу приёмки пилота не входит. [1]\nДля расширения пилота комитет проверяет три условия: активация не ниже 70%, удержание активированных участников не ниже 50% и нет открытого инцидента SEV-1. Чтобы принять расширение, одновременно должны выполниться все три условия. [2]\nКомитет отложил расширение и оставил прежний размер пилота. Активировались 86 из 120 участников (около 71,7%), удержались 39 из 86 активированных (около 45,3%). Открытого SEV-1 не было. Активация прошла критерий, удержание осталось ниже порога. [3]",
+        "answer": "Firefox входит в приёмку пилота по матрице двух стабильных основных версий [1]. iOS остаётся отдельной тестовой сборкой и в матрицу приёмки пилота не входит [1].",
         "calls": {
           "mcp_calls": 1,
-          "cloud_calls": 0,
-          "local_calls": 1
+          "cloud_calls": 1,
+          "local_calls": 0
         },
         "server_ms": {
-          "mcp_ms": 161,
-          "cloud_ms": 0,
-          "local_ms": 23951,
-          "total_ms": 24112
+          "mcp_ms": 214,
+          "cloud_ms": 3427,
+          "local_ms": 0,
+          "total_ms": 3641
         }
       },
       "private": {
-        "request_id": "5379eb2a-d7c9-49b7-ba0f-50116ba018e8",
-        "elapsed_ms": 5895,
+        "request_id": "1e1f0c91-b39c-44ba-8c10-f43d457f42b4",
+        "elapsed_ms": 4751,
         "route": "local",
         "reason": "private_mode",
         "expected_in_sources": true,
@@ -366,10 +363,10 @@
           "local_calls": 1
         },
         "server_ms": {
-          "mcp_ms": 116,
+          "mcp_ms": 258,
           "cloud_ms": 0,
-          "local_ms": 5646,
-          "total_ms": 5763
+          "local_ms": 4394,
+          "total_ms": 4653
         }
       }
     },
@@ -380,30 +377,31 @@
       "context_sha256": "dcc5084ab9085972a321dba2d69d5ac360217c265af583732457c895b79750c0",
       "expected_in_top5": true,
       "default": {
-        "request_id": "81577f2b-4700-434a-8b89-594f29b1c279",
-        "elapsed_ms": 14605,
-        "route": "local",
-        "reason": "cloud_cooldown",
+        "request_id": "8e0cabc3-b4e2-408f-bb56-b03df5586951",
+        "elapsed_ms": 2104,
+        "route": "cloud",
+        "reason": "cloud_ok",
         "expected_in_sources": true,
         "sources": [
-          "/docs/B-04/1.1#s01"
+          "/docs/B-04/1.1#s01",
+          "/docs/P-01/1.4#s01"
         ],
-        "answer": "Выдержки из источников:\nПилот включает групповые чаты и закрытые каналы. Групповые видеозвонки не входят в объём пилота, и срок их запуска в отчёте не указан. [1]",
+        "answer": "Срок запуска групповых видеозвонков не установлен: они не входят в объём пилота, и дата их добавления в отчёте не указана [1][2].",
         "calls": {
           "mcp_calls": 1,
-          "cloud_calls": 0,
-          "local_calls": 1
+          "cloud_calls": 1,
+          "local_calls": 0
         },
         "server_ms": {
-          "mcp_ms": 184,
-          "cloud_ms": 0,
-          "local_ms": 14350,
-          "total_ms": 14534
+          "mcp_ms": 109,
+          "cloud_ms": 1911,
+          "local_ms": 0,
+          "total_ms": 2020
         }
       },
       "private": {
-        "request_id": "5ef71ab7-a1fa-4cd7-bb86-d5d88a84c72c",
-        "elapsed_ms": 2999,
+        "request_id": "9d2abd63-0f15-4ad4-8f81-a2fe4d391e8e",
+        "elapsed_ms": 2178,
         "route": "local",
         "reason": "private_mode",
         "expected_in_sources": true,
@@ -417,10 +415,10 @@
           "local_calls": 1
         },
         "server_ms": {
-          "mcp_ms": 177,
+          "mcp_ms": 300,
           "cloud_ms": 0,
-          "local_ms": 2748,
-          "total_ms": 2925
+          "local_ms": 1792,
+          "total_ms": 2092
         }
       }
     }
@@ -428,32 +426,25 @@
   "filtered_check": {
     "case": "К01",
     "path": "Инженерия / Группы и каналы",
-    "request_id": "75e18d0a-12e8-4aee-9250-037a924361e1",
-    "elapsed_ms": 25429,
-    "route": "local",
-    "reason": "cloud_quota",
+    "request_id": "3452d072-30d9-4082-875c-439fb4dabf3e",
+    "elapsed_ms": 3064,
+    "route": "cloud",
+    "reason": "cloud_ok",
     "expected_in_sources": true,
     "sources": [
       "/docs/M-05/2.0#s01"
     ],
-    "answer": "Выдержки из источников:\nСейчас в закрытый канал помещается до 5 000 активных подписчиков. Непринятые приглашения не занимают место в лимите. Подписчик учитывается после принятия приглашения. [1]",
+    "answer": "До 5 000 активных подписчиков [1]. Непринятые приглашения не занимают место в лимите и не влияют на него; подписчик учитывается только после принятия приглашения [1].",
     "calls": {
       "mcp_calls": 1,
       "cloud_calls": 1,
-      "local_calls": 1
+      "local_calls": 0
     },
     "server_ms": {
-      "mcp_ms": 448,
-      "cloud_ms": 1426,
-      "local_ms": 23434,
-      "total_ms": 25309
+      "mcp_ms": 389,
+      "cloud_ms": 2507,
+      "local_ms": 0,
+      "total_ms": 2897
     }
-  },
-  "openai_api_check": {
-    "models_http_status": 200,
-    "configured_model_listed": true,
-    "chat_completions_http_status": 429,
-    "error_type": "insufficient_quota",
-    "error_code": "credit_balance_exhausted"
   }
 }
