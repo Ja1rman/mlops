@@ -67,7 +67,7 @@ spec:
                 secretKeyRef: {name: line-mcp, key: MCP_TOKEN}
             - name: CLOUD_BASE_URL
               value: http://cloud-mock:8000/v1
-            - name: OPENAI_API_KEY
+            - name: CLOUD_API_KEY
               value: demo-only
           ports: [{name: http, containerPort: 8000}]
           startupProbe:

@@ -60,7 +60,7 @@ jobs:
           docker run -d --name ci-mock --network line-ci line-mock:ci
           docker run -d --name ci-portal --network line-ci -p 127.0.0.1:18000:8000 \
             -e MCP_TOKEN -e MCP_URL=http://kb-mcp:8000/mcp \
-            -e CLOUD_BASE_URL=http://ci-mock:8000/v1 -e OPENAI_API_KEY=demo-only line-portal:ci
+            -e CLOUD_BASE_URL=http://ci-mock:8000/v1 -e CLOUD_API_KEY=demo-only line-portal:ci
 
           curl -fsS --max-time 5 --retry 25 --retry-all-errors --retry-delay 1 http://127.0.0.1:18001/readyz
           (cd lab3 && .venv/bin/python -m kb.smoke http://127.0.0.1:18001/mcp)

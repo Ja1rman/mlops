@@ -1,7 +1,7 @@
 import asyncio
 import json
 import unittest
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock
 
 import httpx
 from fastapi.testclient import TestClient
@@ -24,40 +24,14 @@ def response(content="До 5 000 активных подписчиков [1]"):
 
 
 class PortalTests(unittest.IsolatedAsyncioTestCase):
-    async def test_optional_proxy_routes_only_openai(self):
-        client_type = httpx.AsyncClient
-        for proxy_url in ("", "socks5://127.0.0.1:1080"):
-            with self.subTest(proxy=bool(proxy_url)):
-                direct = httpx.MockTransport(lambda _request: httpx.Response(200, text="direct"))
-                proxied = httpx.MockTransport(lambda _request: httpx.Response(200, text="proxied"))
-
-                def client(**kwargs):
-                    self.assertIs(kwargs["trust_env"], False)
-                    return client_type(transport=direct, **kwargs)
-
-                environment = {"CLOUD_PROXY_URL": proxy_url, "MCP_TOKEN": "", "OPENAI_API_KEY": ""}
-                with patch.dict("os.environ", environment), \
-                        patch("app.httpx.AsyncHTTPTransport", return_value=proxied) as transport, \
-                        patch("app.httpx.AsyncClient", side_effect=client):
-                    async with app.router.lifespan_context(app):
-                        portal = app.state.portal
-                        cloud = await portal.model_http.get("https://api.openai.com/v1/models")
-                        self.assertEqual(cloud.text, "proxied" if proxy_url else "direct")
-                        for url in ("http://llm-local:11434/v1/models", "http://cloud-mock:8000/v1/models"):
-                            self.assertEqual((await portal.model_http.get(url)).text, "direct")
-                        mcp = await portal.mcp_http.get("http://kb-mcp:8000/mcp")
-                        self.assertEqual(mcp.text, "direct")
-                if proxy_url:
-                    transport.assert_called_once_with(proxy=proxy_url, verify=True, trust_env=False)
-                else:
-                    transport.assert_not_called()
-
     async def request(self, cloud, local, hit=None, private=False, key="demo-only"):
         calls = []
         replies = {"mock": cloud, "local": local}
 
         def dispatch(request):
             payload = json.loads(request.content)
+            self.assertEqual(request.method, "POST")
+            self.assertEqual(request.url.path, "/v1/chat/completions")
             calls.append((request.url.host, payload["messages"], request.headers.get("authorization"), payload))
             return replies[request.url.host]
 
@@ -80,10 +54,10 @@ class PortalTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["sources"][0]["url"], "/docs/M-05/2.0#s01")
         self.assertEqual([host for host, *_ in calls], ["mock"])
         payload = calls[0][3]
-        self.assertEqual(payload["max_completion_tokens"], 160)
-        self.assertEqual(payload["reasoning_effort"], "none")
-        self.assertIs(payload["store"], False)
-        self.assertNotIn("max_tokens", payload)
+        self.assertEqual(set(payload), {"model", "messages", "stream", "max_tokens", "temperature"})
+        self.assertEqual(payload["max_tokens"], 160)
+        self.assertEqual(payload["temperature"], 0)
+        self.assertIs(payload["stream"], False)
 
     async def test_rate_limit_falls_back_with_same_question_and_context(self):
         result, calls = await self.request(httpx.Response(429), response(), card())
@@ -97,7 +71,7 @@ class PortalTests(unittest.IsolatedAsyncioTestCase):
         payload = calls[1][3]
         self.assertEqual(payload["max_tokens"], 32)
         self.assertEqual(payload["temperature"], 0)
-        self.assertNotIn("max_completion_tokens", payload)
+        self.assertEqual(set(payload), {"model", "messages", "stream", "max_tokens", "temperature"})
 
     async def test_local_route_returns_document_text_instead_of_generated_claims(self):
         result, _ = await self.request(httpx.Response(429), response("Лимит 6 000 [1]"), card())
@@ -223,10 +197,8 @@ class ContractTests(unittest.TestCase):
     def test_quota_and_rate_limit_have_distinct_reasons(self):
         quota = provider_failure(httpx.Response(429, json={"error": {"code": "insufficient_quota"}}))
         frequency = provider_failure(httpx.Response(429, headers={"Retry-After": "7"}))
-        region = provider_failure(httpx.Response(403, json={"error": {"code": "unsupported_country_region_territory"}}))
         self.assertEqual((quota.reason, quota.cooldown), ("cloud_quota", 1800))
         self.assertEqual((frequency.reason, frequency.cooldown), ("cloud_rate_limit", 7))
-        self.assertEqual((region.reason, region.cooldown), ("cloud_region_unsupported", 1800))
 
     def test_portal_serves_interface_and_sanitizes_input_errors(self):
         with TestClient(app) as client:

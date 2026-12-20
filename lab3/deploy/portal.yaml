@@ -6,8 +6,8 @@ metadata:
 data:
   MCP_URL: http://kb-mcp:8000/mcp
   LOCAL_BASE_URL: http://llm-local:11434/v1
-  CLOUD_BASE_URL: https://api.openai.com/v1
-  CLOUD_MODEL: gpt-5.4-mini-2026-03-17
+  CLOUD_BASE_URL: https://foundation-models.api.cloud.ru/v1
+  CLOUD_MODEL: GigaChat/GigaChat-4-708B-A41
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -24,8 +24,6 @@ spec:
       labels: {app: portal}
     spec:
       automountServiceAccountToken: false
-      securityContext:
-        fsGroup: 10001
       containers:
         - name: portal
           image: docker.io/jairman/line-portal:main
@@ -42,17 +40,11 @@ spec:
             - name: MCP_TOKEN
               valueFrom:
                 secretKeyRef: {name: line-mcp, key: MCP_TOKEN}
-            - name: OPENAI_API_KEY
+            - name: CLOUD_API_KEY
               valueFrom:
                 secretKeyRef:
-                  name: openai
-                  key: OPENAI_API_KEY
-                  optional: true
-            - name: CLOUD_PROXY_URL
-              valueFrom:
-                secretKeyRef:
-                  name: line-openai-ssh
-                  key: proxy_url
+                  name: line-gigachat
+                  key: CLOUD_API_KEY
                   optional: true
           ports: [{name: http, containerPort: 8000}]
           startupProbe:
@@ -68,63 +60,6 @@ spec:
           resources:
             requests: {cpu: 100m, memory: 128Mi}
             limits: {cpu: 150m, memory: 128Mi}
-        - name: openai-ssh
-          image: docker.io/jairman/line-portal:main
-          imagePullPolicy: Always
-          command: ["/bin/sh", "-ec"]
-          args:
-            - |
-              if [ ! -f /run/openai-ssh-source/config ]; then
-                exec sleep infinity
-              fi
-              umask 077
-              for file in config known_hosts jump_key egress_key; do
-                cp "/run/openai-ssh-source/$file" "/run/openai-ssh/$file"
-                chmod 600 "/run/openai-ssh/$file"
-              done
-              ssh_pid=''
-              trap 'if [ -n "$ssh_pid" ]; then kill "$ssh_pid" 2>/dev/null || true; fi; exit 0' TERM INT
-              while true; do
-                ssh -F /run/openai-ssh/config -N -D 127.0.0.1:1080 \
-                  -o BatchMode=yes -o ExitOnForwardFailure=yes \
-                  -o ServerAliveInterval=30 -o ServerAliveCountMax=3 openai-egress &
-                ssh_pid=$!
-                wait "$ssh_pid" || true
-                ssh_pid=''
-                sleep 5
-              done
-          securityContext:
-            runAsNonRoot: true
-            runAsUser: 10001
-            runAsGroup: 10001
-            allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
-            capabilities:
-              drop: ["ALL"]
-          volumeMounts:
-            - name: openai-ssh-source
-              mountPath: /run/openai-ssh-source
-              readOnly: true
-            - name: openai-ssh-runtime
-              mountPath: /run/openai-ssh
-          resources:
-            requests: {cpu: 10m, memory: 16Mi}
-            limits: {cpu: 50m, memory: 64Mi}
-      volumes:
-        - name: openai-ssh-source
-          secret:
-            secretName: line-openai-ssh
-            optional: true
-            defaultMode: 0440
-            items:
-              - {key: config, path: config}
-              - {key: known_hosts, path: known_hosts}
-              - {key: jump_key, path: jump_key}
-              - {key: egress_key, path: egress_key}
-        - name: openai-ssh-runtime
-          emptyDir:
-            medium: Memory
-            sizeLimit: 1Mi
 ---
 apiVersion: v1
 kind: Service
